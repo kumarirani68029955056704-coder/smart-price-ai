@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Smart Business & Price Optimizer</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 30px;
+            max-width: 450px;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        h2 {
+            text-align: center;
+            color: #38bdf8;
+            margin-bottom: 5px;
+        }
+        p.subtitle {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 14px;
+            color: #cbd5e1;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 18px;
+            border-radius: 8px;
+            border: 1px solid #475569;
+            background: #0f172a;
+            color: #ffffff;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #0284c7;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover {
+            background: #0369a1;
+        }
+        .result-box {
+            margin-top: 25px;
+            padding: 20px;
+            background: #0f172a;
+            border-left: 4px solid #22c55e;
+            border-radius: 8px;
+            display: none;
+        }
+        .result-item {
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+        .highlight {
+            color: #22c55e;
+            font-weight: bold;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🚀 Smart Price AI</h2>
+    <p class="subtitle">CS + Economics + Data Science Business Tool</p>
+
+    <label>Product Banane Ki Laagat (Cost per item ₹ mein):</label>
+    <input type="number" id="cost" placeholder="Jaise: 100" value="100">
+
+    <label>Abhi Ka Selling Price (₹ mein):</label>
+    <input type="number" id="currentPrice" placeholder="Jaise: 150" value="150">
+
+    <label>Is Price Par Mahine Ki Bikri (Units):</label>
+    <input type="number" id="currentSales" placeholder="Jaise: 500" value="500">
+
+    <label>Market Competition (1 = Kam, 5 = Bahut Zyada):</label>
+    <input type="number" id="competition" min="1" max="5" placeholder="1 se 5 ke beech" value="3">
+
+    <button onclick="calculateOptimalBusiness()">AI Analysis & Price Nikalein</button>
+
+    <div class="result-box" id="resultBox">
+        <div class="result-item">💡 <b>Sahi Price (Economics Model):</b> <br><span class="highlight" id="bestPrice"></span></div>
+        <div class="result-item">📈 <b>Agle Mahine Ki Anumanit Bikri (Data Prediction):</b> <br><span class="highlight" id="predictedSales"></span></div>
+        <div class="result-item">💰 <b>Naya Kul Munafa (Expected Profit):</b> <br><span class="highlight" id="maxProfit"></span></div>
+        <div class="result-item" style="font-size: 13px; color: #94a3b8;" id="advice"></div>
+    </div>
+</div>
+
+<script>
+    function calculateOptimalBusiness() {
+        // 1. User se data lena (Computer Science)
+        let cost = parseFloat(document.getElementById('cost').value);
+        let currentPrice = parseFloat(document.getElementById('currentPrice').value);
+        let currentSales = parseFloat(document.getElementById('currentSales').value);
+        let competition = parseFloat(document.getElementById('competition').value);
+
+        if (!cost || !currentPrice || !currentSales || !competition) {
+            alert("Kripya saari jaankari bharein!");
+            return;
+        }
+
+        // 2. Economics: Price Elasticity (Competition ke hisab se demand kitni badlegi)
+        let elasticity = 1.2 + (competition * 0.3); 
+
+        // 3. Optimal Profit-Maximizing Price Formula (Economics + Math)
+        let optimalPrice = cost * (elasticity / (elasticity - 1));
+        optimalPrice = Math.round(optimalPrice);
+
+        // 4. Data Science: Price badalne par nayi bikri ka andaza (Demand Forecasting)
+        let priceChangePercent = (optimalPrice - currentPrice) / currentPrice;
+        let predictedSales = Math.round(currentSales * (1 - (elasticity * priceChangePercent)));
+        if (predictedSales < 0) predictedSales = 0;
+
+        // 5. Munafa (Profit) Calculation
+        let oldProfit = (currentPrice - cost) * currentSales;
+        let newProfit = (optimalPrice - cost) * predictedSales;
+
+        // Result Screen par dikhana
+        document.getElementById('resultBox').style.display = 'block';
+        document.getElementById('bestPrice').innerText = "₹" + optimalPrice + " per item";
+        document.getElementById('predictedSales').innerText = predictedSales + " units / mahina";
+        document.getElementById('maxProfit').innerText = "₹" + newProfit.toLocaleString('en-IN') + " / mahina";
+
+        if (newProfit > oldProfit) {
+            let extra = newProfit - oldProfit;
+            document.getElementById('advice').innerText = "✅ AI Salah: Price ko ₹" + optimalPrice + " karne se aapka munafa ₹" + extra.toLocaleString('en-IN') + " badh jayega!";
+        } else {
+            document.getElementById('advice').innerText = "✅ AI Salah: Aapka current price pehle se hi behtareen hai. Is par marketing badhayein!";
+        }
+    }
+</script>
+
+</body>
+</html>
